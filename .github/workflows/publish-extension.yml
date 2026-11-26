@@ -1,0 +1,58 @@
+name: Publish VS Code extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketplace-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Validate release version and extension identity
+        shell: pwsh
+        run: |
+          @'
+          const p = require("./package.json"); const l = require("./package-lock.json"); if (!/^\d+\.\d+\.\d+$/.test(p.version) || process.env.GITHUB_REF_NAME !== "v" + p.version) throw new Error("Release tag must be v followed by the package.json version"); if (l.version !== p.version || l.packages[""].version !== p.version) throw new Error("package-lock.json version must match package.json"); if (p.publisher !== "kratess" || p.name !== "harness-console") throw new Error("Unexpected Marketplace extension identity");
+          '@ | node
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Packaging runs vscode:prepublish, including npm run check.
+      - name: Check and package Windows x64 extension
+        run: npx --yes @vscode/vsce@4.1.1 package --target win32-x64 --out harness-console-win32-x64.vsix
+
+      - name: Upload release package
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: harness-console-win32-x64
+          path: harness-console-win32-x64.vsix
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish to Visual Studio Marketplace
+        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --packagePath harness-console-win32-x64.vsix
