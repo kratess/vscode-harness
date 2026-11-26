@@ -1,7 +1,7 @@
 {
   "name": "harness-console",
   "displayName": "Harness Console",
-  "publisher": "harness-local",
+  "publisher": "kratess",
   "description": "Run Codex in the Harness console and follow subagent logs.",
   "version": "0.0.19",
   "engines": {

@@ -16,8 +16,8 @@ remove the `--allow-missing-repository` packaging flag.
 
 ## Publishing
 
-1. Set `publisher` in `package.json` to your registered Marketplace publisher ID.
-   The current `harness-local` value is intended for local builds.
+1. Confirm that `publisher` in `package.json` matches your registered Marketplace
+   publisher ID (`kratess`).
 2. Preserve the Apache 2.0 `LICENSE` and `NOTICE` files and the dependencies'
    license notices. Add your public repository URL to `package.json` once available.
 3. Update the version in `package.json` and `package-lock.json` together when
