@@ -1,0 +1,25 @@
+# Installed dependencies and package manager logs
+/node_modules/
+/.codex/
+npm-debug.log*
+
+# VS Code extension packages and integration test downloads
+*.vsix
+/.vscode-test/
+
+# Local VS Code settings
+/.vscode/settings.json
+
+# Local environment files
+/.env
+/.env.*
+!/.env.example
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local logs and coverage
+*.log
+/coverage/

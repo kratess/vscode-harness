@@ -1,0 +1,65 @@
+html, body {
+  height: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 1px;
+  height: 100%;
+  background: var(--vscode-panel-border);
+}
+
+main:has(> .console-list:not(:empty)) {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--vscode-terminal-background, var(--vscode-panel-background));
+}
+
+header {
+  padding: 3px 8px 3px 4px;
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+}
+
+.terminal-host {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 4px;
+}
+
+.console-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  background: var(--vscode-panel-background);
+}
+
+.console-list > section {
+  flex: 1 1 0;
+  min-height: 144px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.console-list.is-full > section:last-child {
+  border-bottom: 0;
+}
+
+.console-list:empty {
+  display: none;
+}
+
