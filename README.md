@@ -2,6 +2,8 @@
 
 Run Codex inside a VS Code panel and follow its subagents in separate output panes.
 
+<img width="1569" height="633" alt="image" src="https://github.com/user-attachments/assets/7735145c-51c1-4ea6-b6ff-e81f9bd84898" />
+
 ## Requirements
 
 - VS Code 1.84 or later.
