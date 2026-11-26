@@ -28,9 +28,9 @@ jobs:
         run: npm ci
 
       # vsce runs vscode:prepublish, which includes npm run check.
-      # Build artifacts are allowed before release metadata has been selected.
+      # Allow local builds before the repository URL has been selected.
       - name: Check and package Windows x64 extension
-        run: npx --yes @vscode/vsce@4.1.1 package --target win32-x64 --allow-missing-repository --skip-license
+        run: npx --yes @vscode/vsce@4.1.1 package --target win32-x64 --allow-missing-repository
 
       - name: Upload VSIX
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

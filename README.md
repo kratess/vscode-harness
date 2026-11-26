@@ -47,3 +47,12 @@ npm run check
 Press **F5** in VS Code to launch the extension development host. Open Harness
 there to verify the interactive console and subagent panes. See the repository's
 `RELEASING.md` for packaging and release checks.
+
+## License
+
+Copyright 2026 Harness Console contributors.
+
+Licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+This applies to the project's original code, documentation, configuration, and
+assets. See `LICENSE` and `NOTICE`. Third-party dependencies retain their own
+licenses and copyright notices.

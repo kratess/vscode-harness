@@ -10,16 +10,16 @@ successful run under **Actions**, then download `harness-console-win32-x64` from
 Install from VSIX...** to install it.
 
 No secrets are required. The workflow builds packages without publishing to the
-Marketplace or creating GitHub releases. It temporarily allows missing repository
-and license metadata so development builds work; complete those fields before
-distributing a release and remove the corresponding packaging flags.
+Marketplace or creating GitHub releases. It temporarily allows a missing repository
+URL so development builds work; add that URL before distributing a release and
+remove the `--allow-missing-repository` packaging flag.
 
 ## Publishing
 
 1. Set `publisher` in `package.json` to your registered Marketplace publisher ID.
    The current `harness-local` value is intended for local builds.
-2. Choose a project license and add its license file and package metadata before
-   distributing. Add your public repository URL to `package.json` once available.
+2. Preserve the Apache 2.0 `LICENSE` and `NOTICE` files and the dependencies'
+   license notices. Add your public repository URL to `package.json` once available.
 3. Update the version in `package.json` and `package-lock.json` together when
    preparing a new release.
 4. Run `npm ci` and `npm run check` on Windows x64.
